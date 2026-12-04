@@ -23,7 +23,7 @@ Given a reference shirt, which designs from other brands share its visual or con
 
 The denoising autoencoder maps 768 RGB values through layers of 48, 12 and 48 units to a 768-value reconstruction. Training adds Gaussian noise to the input and minimizes mean squared error against clean pixels. Each fold uses ten training brands, two validation brands and four test brands. All views of a shirt stay together.
 
-The notebook ran 30 epochs per fold with a batch size of four and a learning rate of 0.3. It restored the checkpoint with the lowest validation reconstruction error. The saved run covers 120 epoch-level validation measurements. Evaluation measures top-five attribute agreement and retrieval of another photograph of the same shirt. The proposed Module 6 search covers bottleneck widths of 8, 12 and 24 and learning rates of 0.1 and 0.3.
+The notebook ran 30 epochs per fold with a batch size of four and a learning rate of 0.3. It restored the checkpoint with the lowest validation reconstruction error. The saved run covers 120 epoch-level validation measurements. Evaluation measures top-five attribute agreement and retrieval of another photograph of the same shirt. The Module 6 search covers bottleneck widths of 8, 12 and 24 and learning rates of 0.1 and 0.3.
 
 ## Reproduce the notebook
 
@@ -36,3 +36,7 @@ The notebook ran 30 epochs per fold with a batch size of four and a learning rat
 The image and text rankings supply design comparables. Retailer attribute overlap is a proxy for similarity, and the review analysis describes the 18 shirts with feedback. The pilot score uses asking prices and ratings. Sales, margins and manufacturing feasibility would require separate evidence.
 
 The denoising objective follows [Vincent et al. (2008)](https://doi.org/10.1145/1390156.1390294). ChatGPT assisted with collection, review paraphrasing, code development, interpretation and drafting. The notebook and report document those uses.
+
+## Results and conclusion
+
+[Read the results and conclusion draft](reports/AAI590_Results_and_Conclusion.pdf). Executed sections 16–18 of the master notebook compare six training configurations, plot training and validation losses, and evaluate the tuned encoders on the same shirts as both baselines.
