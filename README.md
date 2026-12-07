@@ -1,42 +1,62 @@
-# Cross-brand shirt design retrieval
+# Cross-brand retrieval of men’s shirt designs
 
-Yash Chaturvedi · University of San Diego · AAI 590 Applied AI Capstone
+Yash Chaturvedi · Individual AAI 590 capstone · University of San Diego
 
-Given a reference shirt, which designs from other brands share its visual or construction features? For shirts with buyer feedback, which features do reviewers discuss? This project combines an image encoder built from scratch, a text similarity index and traceable review analysis to answer those questions.
+**[Final report (PDF)](reports/AAI590_Final_Report.pdf)** · **[Executed notebook (PDF)](reports/AAI590_Master_Notebook.pdf)** · [Master notebook](AAI590_Master.ipynb) · [Open in Colab](https://colab.research.google.com/github/YashChat/AAI590-Shirt-Design-Research/blob/main/AAI590_Master.ipynb)
 
-## Assignment 5.1 · Experimental Methods Draft
+Given a reference shirt, which designs from other brands share its construction or pattern, and what did buyers say about the garments they reviewed? The project pairs cross-brand design retrieval with source-linked buyer feedback. A separate Indian marketplace pilot examines asking prices and ratings for an affordability brief.
 
-- [Read the methods report (PDF)](reports/AAI590_Assignment_5_1_Experimental_Methods_Draft.pdf) for the architecture diagram, fold sizes, loss function and optimization procedure.
-- [Inspect the executed notebook](AAI590_Master.ipynb). Section 6 implements the forward pass, backpropagation and parameter updates in NumPy. Section 7 contains the training and evaluation outputs.
-- [Open the research sheet](https://docs.google.com/spreadsheets/d/1fIMnaoGJ1keeZD0aCFFBheG7g9ybYpOQgZVNm0qF7gg/edit) for the underlying product and feedback records.
+## What the experiment found
 
-## Data and methods
+The international catalogue contains 240 shirts from 16 brands. All 240 received text matches. The image pipeline used 263 distinct photographs of 216 shirts. Review analysis covered 37 comments on 18 shirts from five brands.
 
-| Evidence | Coverage | Use |
-| --- | --- | --- |
-| International catalogue | 240 shirts across 16 brands | Rank five other-brand designs using character-level TF–IDF and cosine similarity. |
-| Product photographs | 263 distinct views of 216 shirts | Learn a 12-dimensional image representation and compare retrieval with a colour-and-texture baseline. |
-| Buyer feedback | 37 distinct comments on 18 shirts across five brands | Link mentions of fit, fabric, appearance, construction and value to individual shirts. |
-| Indian marketplace pilot | 16 listings, 13 with price and rating | Compare asking prices and screen listings for an affordability brief. Weekly search interest is analysed separately. |
+| Top-five retrieval metric | Eligible sample | Colour and texture | Original encoder | Tuned encoder |
+| --- | --- | ---: | ---: | ---: |
+| Agreement with a retailer-recorded design term | 140 shirts, 16 brands | 19.6% | 23.5% | 24.9% |
+| Hit rate for a second photograph of the same garment | 26 shirts, 7 brands | 51.1% | 31.7% | 36.7% |
 
-## Training and evaluation
+The methods were compared on the same eligible shirts within each task, with equal weight per represented brand. Of the 216 photographed shirts, 142 had an evaluable design term. Two of those had no labelled neighbour among the original encoder’s first five matches. The alternate-photo test required at least two distinct views. Attribute agreement measures overlap in retailer wording. Perceived visual relevance and sales demand remain untested.
 
-The denoising autoencoder maps 768 RGB values through layers of 48, 12 and 48 units to a 768-value reconstruction. Training adds Gaussian noise to the input and minimizes mean squared error against clean pixels. Each fold uses ten training brands, two validation brands and four test brands. All views of a shirt stay together.
+## Reading the notebook
 
-The notebook ran 30 epochs per fold with a batch size of four and a learning rate of 0.3. It restored the checkpoint with the lowest validation reconstruction error. The saved run covers 120 epoch-level validation measurements. Evaluation measures top-five attribute agreement and retrieval of another photograph of the same shirt. The Module 6 search covers bottleneck widths of 8, 12 and 24 and learning rates of 0.1 and 0.3.
+| Sections | What they show |
+| --- | --- |
+| 1–5 | Load and check source snapshots, clean listings, balance brands, explore the Indian pilot, construct the text index and prepare images. |
+| 6–7 | Build the denoising autoencoder from scratch in NumPy, train it with held-out brands, select checkpoints and compare with a colour-and-texture baseline. |
+| 8–10 | Link and deduplicate reviews, extract garment features and summarize feedback across represented brands. |
+| 11–15 | Audit missing and excluded data, visualize prices and assortment, inspect a visual retrieval example and screen Indian listings for affordability. |
+| 16–18 | Execute the earlier optimization plan, plot training and validation loss and compare tuned checkpoints against both reference methods. |
 
-## Reproduce the notebook
+The original encoder compressed 768 RGB values to 12 features. Each trial ran for 30 epochs with batches of four. The optimization experiment compared widths of 8, 12 and 24 at learning rates of 0.1 and 0.3 across four brand-held-out folds (24 fits). Validation reconstruction error selected each fold’s checkpoint and configuration. The previously examined test brands supported an exploratory downstream comparison.
 
-1. Open [the master notebook in Colab](https://colab.research.google.com/github/YashChat/AAI590-Shirt-Design-Research/blob/main/AAI590_Master.ipynb) using an account with repository access, or download the notebook from GitHub and upload it to Colab.
-2. Place `AAI590_catalogue_snapshot.zip` and `AAI590_balanced_inputs.zip` in the runtime working directory. Alternatively, the first cell can retrieve both from Google Drive when the signed-in account has access. The notebook checks both archives against their recorded SHA-256 hashes.
-3. Choose **Runtime → Run all**. Sections 1–5 prepare the catalogue and inputs, 6–7 build and train the image model, and 8–15 cover reviews, data quality, exploratory analysis, a visual retrieval example and the pilot opportunity screen. Saved outputs can also be inspected directly on GitHub.
+## Reproducing the outputs
 
-## Interpretation and attribution
+The PDFs and the notebook’s saved outputs are available directly on GitHub. To execute the analysis, obtain the two frozen archives below from the author or request access through their Drive links. The first notebook cell verifies both SHA-256 hashes. The [research sheet](https://docs.google.com/spreadsheets/d/1fIMnaoGJ1keeZD0aCFFBheG7g9ybYpOQgZVNm0qF7gg/edit) records source listings and buyer feedback.
 
-The image and text rankings supply design comparables. Retailer attribute overlap is a proxy for similarity, and the review analysis describes the 18 shirts with feedback. The pilot score uses asking prices and ratings. Sales, margins and manufacturing feasibility would require separate evidence.
+| Frozen input | SHA-256 |
+| --- | --- |
+| [AAI590_catalogue_snapshot.zip](https://drive.google.com/open?id=15hu2kbgvKu-G5mnSZkeXgejGf1Ai-3dd) | `76d14db760265c7566bd593894c5e1e8aa4dcd4d639fd0a3ada7f4e5804437c8` |
+| [AAI590_balanced_inputs.zip](https://drive.google.com/open?id=1t9cdS6ovE3Pv96bEk4QJier15rAsQvvv) | `6171b4b31025febf61e14048e09581ecc827ecb8f6604335e28c185c859b860d` |
 
-The denoising objective follows [Vincent et al. (2008)](https://doi.org/10.1145/1390156.1390294). ChatGPT assisted with collection, review paraphrasing, code development, interpretation and drafting. The notebook and report document those uses.
+1. Open the notebook in Colab or in a local Jupyter environment.
+2. Place both ZIP files in the working directory. In Colab, the first cell can alternatively retrieve them from Drive after you sign in with an account that has file access.
+3. Run all cells from the beginning. A CPU is sufficient. The local verification used Python 3.12, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8.
 
-## Results and conclusion
+## Repository files
 
-[Read the results and conclusion draft](reports/AAI590_Results_and_Conclusion.pdf). Executed sections 16–18 of the master notebook compare six training configurations, plot training and validation losses, and evaluate the tuned encoders on the same shirts as both baselines.
+| File | Purpose |
+| --- | --- |
+| [Final report](reports/AAI590_Final_Report.pdf) | Nine-page capstone article, including methods, results, limitations and references. |
+| [Master notebook PDF](reports/AAI590_Master_Notebook.pdf) | Printable export of the 18 executed sections, with code, figures and saved outputs. |
+| [Master notebook](AAI590_Master.ipynb) | Executable source for the complete analysis. |
+| [README](README.md) | Project overview, evidence, file guide and instructions for reproducing the analysis. |
+
+### Earlier submissions
+
+| File | Purpose |
+| --- | --- |
+| [Initial methodology](AAI590_Methodology.pdf) | Earlier project methods submission. |
+| [Assignment 5.1](reports/AAI590_Assignment_5_1_Experimental_Methods_Draft.pdf) | Experimental methods draft documenting the initial model and proposed tuning experiment. |
+| [Results and conclusion](reports/AAI590_Results_and_Conclusion.pdf) | Audited results draft from the completed tuning experiment. |
+
+The denoising objective follows [Vincent et al. (2008)](https://doi.org/10.1145/1390156.1390294). ChatGPT assisted with collection, paraphrasing, code, interpretation and writing. The final report documents its use.
