@@ -65,4 +65,15 @@ The PDFs and the notebook’s saved outputs are available directly on GitHub. To
 | [Assignment 5.1](reports/AAI590_Assignment_5_1_Experimental_Methods_Draft.pdf) | Experimental methods draft documenting the initial model and proposed tuning experiment. |
 | [Results and conclusion](reports/AAI590_Results_and_Conclusion.pdf) | Audited results draft from the completed tuning experiment. |
 
-The denoising objective follows [Vincent et al. (2008)](https://doi.org/10.1145/1390156.1390294). ChatGPT assisted with collection, paraphrasing, code, interpretation and writing. The final report documents its use.
+## AI assistance
+
+**Tool:** OpenAI ChatGPT ([MODEL / VERSION, e.g. GPT-6.2 Astra]) was used. No other AI tools were used.
+
+| Task | Where it appears | How it was checked |
+| --- | --- | --- |
+| Finding and collecting retailer listings | Research sheet; both frozen archives (notebook Section 1) | Each listing has a `Link verification` status, and only rows marked "Product page verified" enter the sample (Section 2). |
+| Paraphrasing buyer reviews | Feedback rows used in Sections 8–10 | Every row has a `Text source` label that separates paraphrases from retailer wording. |
+| Code development | Notebook Sections [LIST, e.g. 6–7, 16, 19–21] | All cells were run top to bottom; assertions check input hashes, sample size and fold separation. |
+| Interpreting results | "Observation" cells; report Sections 5–6 | Every number in the report and this README is taken from the notebook's saved outputs. |
+| Drafting and formatting | Final report, this README ||
+
