@@ -4,18 +4,18 @@ Yash Chaturvedi · Individual AAI 590 capstone · University of San Diego
 
 **[Final report (PDF)](reports/AAI590_Final_Report.pdf)** · **[Executed notebook (PDF)](reports/AAI590_Master_Notebook.pdf)** · [Master notebook](AAI590_Master.ipynb) · [Open in Colab](https://colab.research.google.com/github/YashChat/AAI590-Shirt-Design-Research/blob/main/AAI590_Master.ipynb)
 
-Given a reference shirt, which designs from other brands share its construction or pattern, and what did buyers say about the garments they reviewed? The project pairs cross-brand design retrieval with source-linked buyer feedback. A separate Indian marketplace pilot examines asking prices and ratings for an affordability brief.
+For PITRO’s design research, given a reference shirt, which designs from other brands share its construction or pattern, and what did buyers say about the garments they reviewed? The project pairs cross-brand design retrieval with source-linked buyer feedback. A separate Indian marketplace pilot examines asking prices and ratings for an affordability brief.
 
 ## What the experiment found
 
 The international catalogue contains 240 shirts from 16 brands. All 240 received text matches. The image pipeline used 263 distinct photographs of 216 shirts. Review analysis covered 37 comments on 18 shirts from five brands.
 
-| Top-five retrieval metric | Eligible sample | Colour and texture | Original encoder | Tuned encoder |
-| --- | --- | ---: | ---: | ---: |
-| Agreement with a retailer-recorded design term | 140 shirts, 16 brands | 19.6% | 23.5% | 24.9% |
-| Hit rate for a second photograph of the same garment | 26 shirts, 7 brands | 51.1% | 31.7% | 36.7% |
+| Top-five retrieval metric | Eligible shirts (brands) | Colour and texture | Original encoder | Tuned encoder | Longer-trained encoder | Frozen SqueezeNet |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Recorded design-term agreement | 136 (16) | 19.92% | 23.94% | 25.37% | 21.08% | 29.01% |
+| Alternate-photo hit rate | 26 (7) | 51.10% | 31.69% | 36.69% | 40.16% | 68.96% |
 
-The methods were compared on the same eligible shirts within each task, with equal weight per represented brand. Of the 216 photographed shirts, 142 had an evaluable design term. Two of those had no labelled neighbour among the original encoder’s first five matches. The alternate-photo test required at least two distinct views. Attribute agreement measures overlap in retailer wording. Perceived visual relevance and sales demand remain untested.
+All five systems were evaluated on the same eligible shirts per metric, with equal weight per brand. The earlier three-method design-term comparison had 140 eligible shirts. Adding the two systems reduced the shared set to 136 because retrieved designs can lack recorded terms. Alternate-photo retrieval required multiple views. These experiments used previously examined brands. Perceived similarity and sales demand remain untested.
 
 ## Reading the notebook
 
@@ -26,8 +26,9 @@ The methods were compared on the same eligible shirts within each task, with equ
 | 8–10 | Link and deduplicate reviews, extract garment features and summarize feedback across represented brands. |
 | 11–15 | Audit missing and excluded data, visualize prices and assortment, inspect a visual retrieval example and screen Indian listings for affordability. |
 | 16–18 | Execute the earlier optimization plan, plot training and validation loss and compare tuned checkpoints against both reference methods. |
+| 19–21 | Run the extended learning-rate search with early stopping, extract frozen SqueezeNet features and compare all five methods on common queries. |
 
-The original encoder compressed 768 RGB values to 12 features. Each trial ran for 30 epochs with batches of four. The optimization experiment compared widths of 8, 12 and 24 at learning rates of 0.1 and 0.3 across four brand-held-out folds (24 fits). Validation reconstruction error selected each fold’s checkpoint and configuration. The previously examined test brands supported an exploratory downstream comparison.
+The original encoder compressed 768 RGB values to 12 features. Each initial trial ran for 30 epochs with batches of four. The optimization experiment compared widths of 8, 12 and 24 at learning rates of 0.1 and 0.3 across four brand-held-out folds (24 fits). Validation reconstruction error selected each fold’s checkpoint and configuration. The extended experiment ran 32 trials across four folds, with two widths, four learning rates (0.03–0.9), a 150-epoch cap and patience of 12 epochs.
 
 ## Reproducing the outputs
 
@@ -40,14 +41,15 @@ The PDFs and the notebook’s saved outputs are available directly on GitHub. To
 
 1. Open the notebook in Colab or in a local Jupyter environment.
 2. Place both ZIP files in the working directory. In Colab, the first cell can alternatively retrieve them from Drive after you sign in with an account that has file access.
-3. Run all cells from the beginning. A CPU is sufficient. The local verification used Python 3.12, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8.
+3. Run all cells from the beginning. A CPU is sufficient. The local verification used Python 3.12, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8. Section 20 also requires compatible PyTorch and Torchvision installations and access to the ImageNet-1K V1 SqueezeNet 1.1 weights on the first run.
 
 ## Repository files
 
 | File | Purpose |
 | --- | --- |
 | [Final report](reports/AAI590_Final_Report.pdf) | Nine-page capstone article, including methods, results, limitations and references. |
-| [Master notebook PDF](reports/AAI590_Master_Notebook.pdf) | Printable export of the 18 executed sections, with code, figures and saved outputs. |
+| [Editable final report](reports/AAI590_Final_Report.docx) | Word version of the final capstone article. |
+| [Master notebook PDF](reports/AAI590_Master_Notebook.pdf) | Printable export of the 21 executed sections, with code, figures and saved outputs. |
 | [Master notebook](AAI590_Master.ipynb) | Executable source for the complete analysis. |
 | [README](README.md) | Project overview, evidence, file guide and instructions for reproducing the analysis. |
 
