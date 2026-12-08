@@ -4,7 +4,7 @@ Yash Chaturvedi · Individual AAI 590 capstone · University of San Diego
 
 **[Final report (PDF)](reports/AAI590_Final_Report.pdf)** · **[Executed notebook (PDF)](reports/AAI590_Master_Notebook.pdf)** · [Master notebook](AAI590_Master.ipynb) · [Open in Colab](https://colab.research.google.com/github/YashChat/AAI590-Shirt-Design-Research/blob/main/AAI590_Master.ipynb)
 
-For PITRO’s design research, given a reference shirt, which designs from other brands share its construction or pattern, and what did buyers say about the garments they reviewed? The project pairs cross-brand design retrieval with source-linked buyer feedback. A separate Indian marketplace pilot examines asking prices and ratings for an affordability brief.
+PITRO is the clothing brand that inspired this individual capstone. Given a reference shirt, can a designer find shirts from other brands with a similar knit, embroidery or pattern and inspect what buyers said about them? The project pairs cross-brand design retrieval with source-linked buyer feedback. A separate Indian marketplace pilot examines asking prices and ratings for an affordability brief.
 
 ## What the experiment found
 
@@ -14,6 +14,8 @@ The international catalogue contains 240 shirts from 16 brands. All 240 received
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
 | Recorded design-term agreement | 136 (16) | 19.92% | 23.94% | 25.37% | 21.08% | 29.01% |
 | Alternate-photo hit rate | 26 (7) | 51.10% | 31.69% | 36.69% | 40.16% | 68.96% |
+
+Frozen SqueezeNet ranked first on both tasks. Among the scratch encoders, longer training raised alternate-photo hit rate from 36.69% to 40.16%, while design-term agreement fell from 25.37% to 21.08%. For PITRO, the first metric in the table is the closer test of a design shortlist. It measures how often a labelled neighbour shares a retailer-recorded term with the query. The second asks whether another photograph of the same garment appears among the five nearest images.
 
 All five systems were evaluated on the same eligible shirts per metric, with equal weight per brand. The earlier three-method design-term comparison had 140 eligible shirts. Adding the two systems reduced the shared set to 136 because retrieved designs can lack recorded terms. Alternate-photo retrieval required multiple views. These experiments used previously examined brands. Perceived similarity and sales demand remain untested.
 
@@ -28,11 +30,13 @@ All five systems were evaluated on the same eligible shirts per metric, with equ
 | 16–18 | Execute the earlier optimization plan, plot training and validation loss and compare tuned checkpoints against both reference methods. |
 | 19–21 | Run the extended learning-rate search with early stopping, extract frozen SqueezeNet features and compare all five methods on common queries. |
 
-The original encoder compressed 768 RGB values to 12 features. Each initial trial ran for 30 epochs with batches of four. The optimization experiment compared widths of 8, 12 and 24 at learning rates of 0.1 and 0.3 across four brand-held-out folds (24 fits). Validation reconstruction error selected each fold’s checkpoint and configuration. The extended experiment ran 32 trials across four folds, with two widths, four learning rates (0.03–0.9), a 150-epoch cap and patience of 12 epochs.
+The original encoder compressed 768 RGB values to 12 features. Each initial trial ran for 30 epochs with batches of four. The optimization experiment compared widths of 8, 12 and 24 at learning rates of 0.1 and 0.3 across four brand-held-out folds (24 fits). Validation reconstruction error selected each fold’s checkpoint and configuration. The extended experiment ran 32 trials across four folds, with widths of 12 and 24, learning rates of 0.03, 0.1, 0.3 and 0.9, a 150-epoch cap and patience of 12 epochs. All four folds selected 24 units at a learning rate of 0.9. Their best checkpoints occurred at epochs 145, 143, 147 and 149. One of the 32 trials stopped early.
+
+For the experiments added in response to instructor feedback, see notebook Sections 19–21. The report describes the pretrained baseline in §4.4 and the extended training procedure in §4.6. Results §§5.1–5.2 cover optimization and the final comparison, with all five systems in Table 5.2.
 
 ## Reproducing the outputs
 
-The PDFs and the notebook’s saved outputs are available directly on GitHub. To execute the analysis, obtain the two frozen archives below from the author or request access through their Drive links. The first notebook cell verifies both SHA-256 hashes. The [research sheet](https://docs.google.com/spreadsheets/d/1fIMnaoGJ1keeZD0aCFFBheG7g9ybYpOQgZVNm0qF7gg/edit) records source listings and buyer feedback.
+The PDFs and the notebook’s saved outputs are available directly on GitHub. To execute the analysis, obtain the two frozen archives below from the author or request access through their Drive links. The first code cell verifies both SHA-256 hashes. The [research sheet](https://docs.google.com/spreadsheets/d/1fIMnaoGJ1keeZD0aCFFBheG7g9ybYpOQgZVNm0qF7gg/edit) records source listings and buyer feedback.
 
 | Frozen input | SHA-256 |
 | --- | --- |
@@ -41,7 +45,7 @@ The PDFs and the notebook’s saved outputs are available directly on GitHub. To
 
 1. Open the notebook in Colab or in a local Jupyter environment.
 2. Place both ZIP files in the working directory. In Colab, the first cell can alternatively retrieve them from Drive after you sign in with an account that has file access.
-3. Run all cells from the beginning. A CPU is sufficient. The local verification used Python 3.12, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8. Section 20 also requires compatible PyTorch and Torchvision installations and access to the ImageNet-1K V1 SqueezeNet 1.1 weights on the first run.
+3. Run all cells from the beginning. A CPU is sufficient. The local verification used Python 3.12, NumPy 2.3.5, pandas 2.2.3, scikit-learn 1.8.0 and Matplotlib 3.10.8. Section 20 also requires compatible PyTorch and Torchvision installations (the saved CPU run used 2.5.1 and 0.20.1, respectively) and access to the ImageNet-1K V1 SqueezeNet 1.1 weights on the first run.
 
 ## Repository files
 
