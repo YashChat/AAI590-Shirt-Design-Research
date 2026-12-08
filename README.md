@@ -57,6 +57,20 @@ The PDFs and the notebook’s saved outputs are available directly on GitHub. To
 | [Master notebook](AAI590_Master.ipynb) | Executable source for the complete analysis. |
 | [README](README.md) | Project overview, evidence, file guide and instructions for reproducing the analysis. |
 
+### What the archives contain
+
+**AAI590_catalogue_snapshot.zip**
+
+| File | Contents |
+| --- | --- |
+| `products.json` | Catalogue product records, each with its listing URL |
+| `views.json` | One entry per product photograph, pointing to its product |
+| `image_pixels.npy` | One 16 × 16 RGB thumbnail per photograph (768 values) |
+| `market.json` | 16 Indian marketplace listings: marketplace, asking price, MRP, star rating, review count |
+| `reviews.json` | Reviews for the Indian pilot listings, with date and text source |
+| `trends.json` | Weekly Google Trends interest for "polo shirt" and "knitted polo" in India |
+| `external_reviews.json` | Additional review records; loaded but not used in the analysis |
+
 ### Earlier submissions
 
 | File | Purpose |
