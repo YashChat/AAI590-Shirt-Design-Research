@@ -67,7 +67,7 @@ The PDFs and the notebook’s saved outputs are available directly on GitHub. To
 
 ## AI assistance
 
-**Tool:** OpenAI ChatGPT ([MODEL / VERSION, e.g. GPT-6.2 Astra]) was used. No other AI tools were used.
+**Tool:** OpenAI ChatGPT ([GPT-6.2 Astra]) was used. No other AI tools were used.
 
 | Task | Where it appears | How it was checked |
 | --- | --- | --- |
